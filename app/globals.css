@@ -216,3 +216,51 @@
         background-position: -100% 0;
     }
 }
+
+
+
+
+/* Glass effect utilities - permanent outline, no hover changes */
+.glass-card {
+    background: oklch(0.14 0 0 / 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid oklch(0.4 0 0 / 0.6);
+    /* Always visible border */
+    box-shadow:
+        0 10px 15px -3px oklch(0 0 0 / 0.08),
+        0 4px 6px -4px oklch(0 0 0 / 0.1),
+        inset 0 1px 0 0 oklch(1 0 0 / 0.05);
+}
+
+/* Remove hover effect completely */
+.glass-card:hover {
+    /* No style changes on hover */
+}
+
+/* Keep glass-highlight structure but without animation */
+.glass-highlight {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Removed the ::before pseudo-element that created the animation */
+
+.custom-scrollbar-hide-on-hover::-webkit-scrollbar {
+    width: 6px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.custom-scrollbar-hide-on-hover::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar-hide-on-hover::-webkit-scrollbar-thumb {
+    background-color: oklch(0.25 0 0 / 0.4);
+    border-radius: 3px;
+    opacity: 0;
+}
+
+.custom-scrollbar-hide-on-hover:hover::-webkit-scrollbar-thumb {
+    opacity: 1;
+}
