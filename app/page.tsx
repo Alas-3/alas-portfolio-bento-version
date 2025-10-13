@@ -58,8 +58,8 @@ export default function Portfolio() {
             variant={activeSection === "home" ? "default" : "ghost"}
             size="icon"
             className={`h-12 w-12 rounded-xl ${
-              activeSection === "home" 
-                ? "" 
+              activeSection === "home"
+                ? ""
                 : "hover:bg-transparent hover:border-2 hover:border-primary/50"
             }`}
             onClick={() => setActiveSection("home")}
@@ -70,8 +70,8 @@ export default function Portfolio() {
             variant={activeSection === "work" ? "default" : "ghost"}
             size="icon"
             className={`h-12 w-12 rounded-xl ${
-              activeSection === "work" 
-                ? "" 
+              activeSection === "work"
+                ? ""
                 : "hover:bg-transparent hover:border-2 hover:border-primary/50"
             }`}
             onClick={() => setActiveSection("work")}
@@ -82,8 +82,8 @@ export default function Portfolio() {
             variant={activeSection === "credentials" ? "default" : "ghost"}
             size="icon"
             className={`h-12 w-12 rounded-xl ${
-              activeSection === "credentials" 
-                ? "" 
+              activeSection === "credentials"
+                ? ""
                 : "hover:bg-transparent hover:border-2 hover:border-primary/50"
             }`}
             onClick={() => setActiveSection("credentials")}
@@ -94,8 +94,8 @@ export default function Portfolio() {
             variant={activeSection === "projects" ? "default" : "ghost"}
             size="icon"
             className={`h-12 w-12 rounded-xl ${
-              activeSection === "projects" 
-                ? "" 
+              activeSection === "projects"
+                ? ""
                 : "hover:bg-transparent hover:border-2 hover:border-primary/50"
             }`}
             onClick={() => setActiveSection("projects")}
@@ -119,30 +119,46 @@ export default function Portfolio() {
           </Card>
 
           <Card className="md:col-span-8 p-6 md:p-8 flex flex-col justify-center bg-card border-border/50">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-balance leading-tight text-center md:text-left">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-balance leading-tight text-center md:text-left gradient-text">
               Ace Labador
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mt-[-2rem] text-center md:text-left">
+            <p className="text-lg md:text-xl mt-[-2rem] text-center md:text-left gradient-text-muted">
               Software Engineer
             </p>
           </Card>
 
           <Card className="md:col-span-2 p-4 bg-card border-border/50 flex items-center justify-center">
-            <div className="flex md:grid md:grid-cols-2 gap-3">
-              <button className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 hover:bg-primary/20 transition-colors">
-                <Linkedin className="h-6 w-6 text-primary" />
-              </button>
-              <button className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 hover:bg-primary/20 transition-colors">
-                <Github className="h-6 w-6 text-primary" />
-              </button>
-              <button className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 hover:bg-primary/20 transition-colors">
-                <Mail className="h-6 w-6 text-primary" />
-              </button>
-              <button className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 hover:bg-primary/20 transition-colors">
-                <FileText className="h-6 w-6 text-primary" />
-              </button>
-            </div>
-          </Card>
+  <div className="flex md:grid md:grid-cols-2 gap-3">
+    <a 
+      href="https://www.linkedin.com/in/alasdev" 
+      target="_blank" 
+      rel="noopener noreferrer"
+      className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 hover:bg-primary/20 transition-colors"
+    >
+      <Linkedin className="h-6 w-6 text-primary" />
+    </a>
+    <a 
+      href="https://github.com/Alas-3" 
+      target="_blank" 
+      rel="noopener noreferrer"
+      className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 hover:bg-primary/20 transition-colors"
+    >
+      <Github className="h-6 w-6 text-primary" />
+    </a>
+    <a 
+      href="mailto:alas.dev@outlook.com" 
+      className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 hover:bg-primary/20 transition-colors"
+    >
+      <Mail className="h-6 w-6 text-primary" />
+    </a>
+    <button 
+      onClick={() => window.open('/resume.pdf', '_blank', 'noopener,noreferrer')}
+      className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 hover:bg-primary/20 transition-colors"
+    >
+      <FileText className="h-6 w-6 text-primary" />
+    </button>
+  </div>
+</Card>
 
           <Card
             ref={mobileNavRef}
@@ -153,8 +169,8 @@ export default function Portfolio() {
                 variant={activeSection === "home" ? "default" : "ghost"}
                 size="icon"
                 className={`h-12 w-12 rounded-xl ${
-                  activeSection === "home" 
-                    ? "" 
+                  activeSection === "home"
+                    ? ""
                     : "hover:bg-transparent hover:border-2 hover:border-primary/50"
                 }`}
                 onClick={() => setActiveSection("home")}
@@ -165,8 +181,8 @@ export default function Portfolio() {
                 variant={activeSection === "work" ? "default" : "ghost"}
                 size="icon"
                 className={`h-12 w-12 rounded-xl ${
-                  activeSection === "work" 
-                    ? "" 
+                  activeSection === "work"
+                    ? ""
                     : "hover:bg-transparent hover:border-2 hover:border-primary/50"
                 }`}
                 onClick={() => setActiveSection("work")}
@@ -177,8 +193,8 @@ export default function Portfolio() {
                 variant={activeSection === "credentials" ? "default" : "ghost"}
                 size="icon"
                 className={`h-12 w-12 rounded-xl ${
-                  activeSection === "credentials" 
-                    ? "" 
+                  activeSection === "credentials"
+                    ? ""
                     : "hover:bg-transparent hover:border-2 hover:border-primary/50"
                 }`}
                 onClick={() => setActiveSection("credentials")}
@@ -189,8 +205,8 @@ export default function Portfolio() {
                 variant={activeSection === "projects" ? "default" : "ghost"}
                 size="icon"
                 className={`h-12 w-12 rounded-xl ${
-                  activeSection === "projects" 
-                    ? "" 
+                  activeSection === "projects"
+                    ? ""
                     : "hover:bg-transparent hover:border-2 hover:border-primary/50"
                 }`}
                 onClick={() => setActiveSection("projects")}
@@ -212,8 +228,8 @@ export default function Portfolio() {
               variant={activeSection === "home" ? "default" : "ghost"}
               size="icon"
               className={`h-14 w-14 rounded-2xl ${
-                activeSection === "home" 
-                  ? "" 
+                activeSection === "home"
+                  ? ""
                   : "hover:bg-transparent hover:border-2 hover:border-primary/50 hover:text-primary"
               }`}
               onClick={() => setActiveSection("home")}
@@ -224,8 +240,8 @@ export default function Portfolio() {
               variant={activeSection === "work" ? "default" : "ghost"}
               size="icon"
               className={`h-14 w-14 rounded-2xl ${
-                activeSection === "work" 
-                  ? "" 
+                activeSection === "work"
+                  ? ""
                   : "hover:bg-transparent hover:border-2 hover:border-primary/50 hover:text-primary"
               }`}
               onClick={() => setActiveSection("work")}
@@ -236,8 +252,8 @@ export default function Portfolio() {
               variant={activeSection === "credentials" ? "default" : "ghost"}
               size="icon"
               className={`h-14 w-14 rounded-2xl ${
-                activeSection === "credentials" 
-                  ? "" 
+                activeSection === "credentials"
+                  ? ""
                   : "hover:bg-transparent hover:border-2 hover:border-primary/50 hover:text-primary"
               }`}
               onClick={() => setActiveSection("credentials")}
@@ -248,8 +264,8 @@ export default function Portfolio() {
               variant={activeSection === "projects" ? "default" : "ghost"}
               size="icon"
               className={`h-14 w-14 rounded-2xl ${
-                activeSection === "projects" 
-                  ? "" 
+                activeSection === "projects"
+                  ? ""
                   : "hover:bg-transparent hover:border-2 hover:border-primary/50 hover:text-primary"
               }`}
               onClick={() => setActiveSection("projects")}
@@ -324,15 +340,19 @@ function HomeContent() {
         </div>
       </Card>
 
-      <Card className="hidden md:flex col-span-1 md:col-span-3 p-6 md:p-8 bg-card border-border/50 flex-col justify-center">
-        <div className="space-y-6">
-          <div>
-            <div className="text-5xl font-bold text-primary mb-2">2+</div>
-            <div className="text-muted-foreground">Years Experience</div>
+      <Card className="md:flex col-span-1 md:col-span-3 p-6 md:p-8 bg-card border-border/50 flex-col justify-center">
+        <div className="flex flex-row md:flex-col justify-between items-center gap-0 md:gap-6">
+          <div className="text-center">
+            <div className="text-4xl font-bold text-primary mb-2">3+</div>
+            <div className="text-muted-foreground text-sm">
+              Years Experience
+            </div>
           </div>
-          <div>
-            <div className="text-5xl font-bold text-accent mb-2">50+</div>
-            <div className="text-muted-foreground">Projects Completed</div>
+          <div className="text-center">
+            <div className="text-4xl font-bold text-accent mb-2">500+</div>
+            <div className="text-muted-foreground text-sm">
+              Commits/Contributions
+            </div>
           </div>
         </div>
       </Card>
@@ -378,7 +398,8 @@ function HomeContent() {
               Frontend Development
             </h4>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Building responsive, mobile-first, and user-centric interfaces with modern frameworks.
+              Building responsive, mobile-first, and user-centric interfaces
+              with modern frameworks.
             </p>
           </div>
           <div>
@@ -395,7 +416,8 @@ function HomeContent() {
               UI/UX Design
             </h4>
             <p className="text-muted-foreground text-sm leading-relaxed">
-            Designing thoughtful, user-focused experiences that blend clarity, usability, and visual harmony.
+              Designing thoughtful, user-focused experiences that blend clarity,
+              usability, and visual harmony.
             </p>
           </div>
           <div>
