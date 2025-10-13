@@ -46,16 +46,24 @@ export default function Portfolio() {
     };
   }, []);
 
+  // Scroll to top on mobile after the section changes (prevents race conditions)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    if (!isMobile) return;
+
+    // Increase timeout to 100ms for more reliable rendering
+    setTimeout(() => {
+      // Use document.documentElement for more reliable scrolling
+      document.documentElement.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }, 100);
+  }, [activeSection]);
+
   const handleSectionChange = (section: Section) => {
     setActiveSection(section);
-    
-    // Scroll to top on mobile only
-    if (window.innerWidth < 768) {
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-    }
   };
 
   return (
@@ -119,27 +127,27 @@ export default function Portfolio() {
 
       <div className="mx-auto max-w-7xl w-full">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
-          <Card className="md:col-span-2 p-6 flex items-center justify-center bg-card">
-            <div className="text-6xl font-bold text-foreground rounded-full w-28 h-28 flex items-center justify-center bg-primary/10 border-2 border-primary/20">
-              <Image
-                src="/images/herologo.png"
-                alt="John Doe"
-                width={100}
-                height={100}
-              />
-            </div>
-          </Card>
+          <Card className="md:col-span-2 p-6 flex items-center justify-center glass-card glass-highlight">
+  <div className="text-6xl font-bold text-foreground rounded-full w-28 h-28 flex items-center justify-center bg-primary/10 border-2 border-primary/20">
+    <Image
+      src="/images/herologo.png"
+      alt="John Doe"
+      width={100}
+      height={100}
+    />
+  </div>
+</Card>
 
-          <Card className="md:col-span-8 p-6 md:p-8 flex flex-col justify-center bg-card border-border/50">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-balance leading-tight text-center md:text-left gradient-text">
-              Ace Labador
-            </h1>
-            <p className="text-lg md:text-xl mt-[-2rem] text-center md:text-left gradient-text-muted">
-              Software Engineer
-            </p>
-          </Card>
+<Card className="md:col-span-8 p-6 md:p-8 flex flex-col justify-center glass-card glass-highlight border-border/50">
+  <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-balance leading-tight text-center md:text-left gradient-text">
+    Ace Labador
+  </h1>
+  <p className="text-lg md:text-xl mt-[-2rem] text-center md:text-left gradient-text-muted">
+    Software Engineer
+  </p>
+</Card>
 
-          <Card className="md:col-span-2 p-4 bg-card border-border/50 flex items-center justify-center">
+          <Card className="md:col-span-2 p-4 bg-card border-border/50 flex items-center justify-center glass-highlight">
             <div className="flex md:grid md:grid-cols-2 gap-3">
               <a
                 href="https://www.linkedin.com/in/alasdev"
@@ -176,7 +184,7 @@ export default function Portfolio() {
 
           <Card
             ref={mobileNavRef}
-            className="md:hidden col-span-1 p-4 bg-card border-border/50"
+            className="md:hidden col-span-1 p-4 glass-card glass-highlight"
           >
             <div className="flex gap-3 justify-center">
               <Button
@@ -237,7 +245,7 @@ export default function Portfolio() {
             {activeSection === "projects" && <ProjectsContent />}
           </div>
 
-          <Card className="hidden md:flex md:col-span-2 p-4 flex-col gap-3 justify-center items-center bg-card border-border/50">
+          <Card className="hidden md:flex md:col-span-2 p-4 flex-col gap-3 justify-center items-center glass-card glass-highlight">
             <Button
               variant={activeSection === "home" ? "default" : "ghost"}
               size="icon"
@@ -329,6 +337,8 @@ function HomeContent() {
               "Next.js",
               "TypeScript",
               "Vite",
+              "PHP",
+              "Python",
               "Node.js",
               "Tailwind CSS",
               "PostgreSQL",
@@ -337,8 +347,6 @@ function HomeContent() {
               "Express",
               "Redux",
               "Axios",
-              "PHP",
-              "Python",
               "MySQL",
               "NoSQL",
             ].map((tech) => (
@@ -379,6 +387,8 @@ function HomeContent() {
             "Next.js",
             "TypeScript",
             "Vite",
+            "PHP",
+            "Python",
             "Node.js",
             "Tailwind CSS",
             "PostgreSQL",
@@ -387,8 +397,6 @@ function HomeContent() {
             "Express",
             "Redux",
             "Axios",
-            "PHP",
-            "Python",
             "MySQL",
             "NoSQL",
           ].map((tech) => (
@@ -508,7 +516,7 @@ function WorkContent() {
   return (
     <>
       <Card className="col-span-1 md:col-span-10 p-6 md:p-10 bg-card border-border/50 relative md:h-full md:overflow-hidden">
-      <h2 className="text-3xl font-bold mb-8">Work Experience</h2>
+        <h2 className="text-3xl font-bold mb-8">Work Experience</h2>
         <div className="md:max-h-[calc(100%-5rem)] md:overflow-y-auto md:pr-4 custom-scrollbar-hide-on-hover">
           <div className="space-y-8">
             {experiences.map((exp, index) => (
@@ -936,9 +944,9 @@ function CredentialsContent() {
   return (
     <>
       <Card className="col-span-1 md:col-span-10 p-6 md:p-8 bg-card border-border/50 relative md:h-full md:overflow-hidden">
-  <h2 className="text-3xl font-bold mb-6">Certifications</h2>
-  <div className="md:max-h-[calc(100%-5rem)] md:overflow-y-auto md:pr-4 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <h2 className="text-3xl font-bold mb-6">Certifications</h2>
+        <div className="md:max-h-[calc(100%-5rem)] md:overflow-y-auto md:pr-4 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {credentials.map((cert, index) => (
               <div
                 key={index}
