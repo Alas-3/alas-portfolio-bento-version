@@ -46,15 +46,12 @@ export default function Portfolio() {
     };
   }, []);
 
-  // Scroll to top on mobile after the section changes (prevents race conditions)
   useEffect(() => {
     if (typeof window === "undefined") return;
     const isMobile = window.matchMedia("(max-width: 767px)").matches;
     if (!isMobile) return;
 
-    // Increase timeout to 100ms for more reliable rendering
     setTimeout(() => {
-      // Use document.documentElement for more reliable scrolling
       document.documentElement.scrollTo({
         top: 0,
         behavior: "smooth",
@@ -128,26 +125,26 @@ export default function Portfolio() {
       <div className="mx-auto max-w-7xl w-full">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
           <Card className="md:col-span-2 p-6 flex items-center justify-center glass-card glass-highlight">
-  <div className="text-6xl font-bold text-foreground rounded-full w-28 h-28 flex items-center justify-center bg-primary/10 border-2 border-primary/20">
-    <Image
-      src="/images/herologo.png"
-      alt="John Doe"
-      width={100}
-      height={100}
-    />
-  </div>
-</Card>
+            <div className="text-6xl font-bold text-foreground rounded-full w-28 h-28 flex items-center justify-center bg-primary/10 border-2 border-primary/20">
+              <Image
+                src="/images/herologo.png"
+                alt="John Doe"
+                width={100}
+                height={100}
+              />
+            </div>
+          </Card>
 
-<Card className="md:col-span-8 p-6 md:p-8 flex flex-col justify-center glass-card glass-highlight border-border/50">
-  <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-balance leading-tight text-center md:text-left gradient-text">
-    Ace Labador
-  </h1>
-  <p className="text-lg md:text-xl mt-[-2rem] text-center md:text-left gradient-text-muted">
-    Software Engineer
-  </p>
-</Card>
+          <Card className="md:col-span-8 p-6 md:p-8 flex flex-col justify-center glass-card glass-highlight">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-balance leading-tight text-center md:text-left gradient-text">
+              Ace Labador
+            </h1>
+            <p className="text-lg md:text-xl mt-[-2rem] text-center md:text-left gradient-text-muted">
+              Software Engineer
+            </p>
+          </Card>
 
-          <Card className="md:col-span-2 p-4 bg-card border-border/50 flex items-center justify-center glass-highlight">
+          <Card className="md:col-span-2 p-4 glass-card glass-highlight flex items-center justify-center">
             <div className="flex md:grid md:grid-cols-2 gap-3">
               <a
                 href="https://www.linkedin.com/in/alasdev"
@@ -304,7 +301,7 @@ export default function Portfolio() {
 function HomeContent() {
   return (
     <>
-      <Card className="col-span-1 md:col-span-5 p-6 md:p-8 bg-card border-border/50">
+      <Card className="col-span-1 md:col-span-5 p-6 md:p-8 glass-card glass-highlight">
         <div className="space-y-6">
           <div>
             <div className="h-1 w-24 bg-primary rounded-full mb-6" />
@@ -328,7 +325,7 @@ function HomeContent() {
         </div>
       </Card>
 
-      <Card className="hidden md:flex col-span-1 md:col-span-5 p-6 md:p-8 bg-card border-border/50">
+      <Card className="hidden md:flex col-span-1 md:col-span-5 p-6 md:p-8 glass-card glass-highlight">
         <div className="w-full">
           <h3 className="text-2xl font-bold mb-6">Tech Stack</h3>
           <div className="flex flex-wrap gap-3">
@@ -362,7 +359,7 @@ function HomeContent() {
         </div>
       </Card>
 
-      <Card className="md:flex col-span-1 md:col-span-3 p-6 md:p-8 bg-card border-border/50 flex-col justify-center">
+      <Card className="md:flex col-span-1 md:col-span-3 p-6 md:p-8 glass-card glass-highlight flex-col justify-center">
         <div className="flex flex-row md:flex-col justify-between items-center gap-0 md:gap-6">
           <div className="text-center">
             <div className="text-4xl font-bold text-primary mb-2">3+</div>
@@ -379,7 +376,7 @@ function HomeContent() {
         </div>
       </Card>
 
-      <Card className="md:hidden col-span-1 p-6 bg-card border-border/50">
+      <Card className="md:hidden col-span-1 p-6 glass-card glass-highlight">
         <h3 className="text-2xl font-bold mb-6">Tech Stack</h3>
         <div className="flex flex-wrap gap-3">
           {[
@@ -411,8 +408,7 @@ function HomeContent() {
         </div>
       </Card>
 
-      {/* What I Do section - unchanged */}
-      <Card className="col-span-1 md:col-span-7 p-6 md:p-8 bg-card border-border/50">
+      <Card className="col-span-1 md:col-span-7 p-6 md:p-8 glass-card glass-highlight">
         <h3 className="text-2xl font-bold mb-4">What I Do</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
@@ -515,7 +511,7 @@ function WorkContent() {
 
   return (
     <>
-      <Card className="col-span-1 md:col-span-10 p-6 md:p-10 bg-card border-border/50 relative md:h-full md:overflow-hidden">
+      <Card className="col-span-1 md:col-span-10 p-6 md:p-10 glass-card glass-highlight relative md:h-full md:overflow-hidden">
         <h2 className="text-3xl font-bold mb-8">Work Experience</h2>
         <div className="md:max-h-[calc(100%-5rem)] md:overflow-y-auto md:pr-4 custom-scrollbar-hide-on-hover">
           <div className="space-y-8">
@@ -635,14 +631,14 @@ function ProjectsContent() {
 
   return (
     <>
-      <Card className="col-span-1 md:col-span-10 p-6 md:p-8 bg-card border-border/50 md:h-full md:overflow-y-auto">
+      <Card className="col-span-1 md:col-span-10 p-6 md:p-8 glass-card glass-highlight md:h-full md:overflow-y-auto">
         <h2 className="text-3xl font-bold mb-6">Featured Projects</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {projects.map((project, index) => (
             <div
               key={index}
-              className={`p-5 rounded-xl bg-secondary/30 border border-border/50 hover:border-primary/50 transition-colors ${
-                hasValidLink(project.link) ? "cursor-pointer" : ""
+              className={`p-5 rounded-xl bg-secondary/30 border border-border/50 glass-highlight ${
+                hasValidLink(project.link) ? "cursor-pointer hover:border-primary/50 transition-colors" : ""
               }`}
               onClick={() => handleProjectClick(project.link)}
             >
@@ -943,14 +939,14 @@ function CredentialsContent() {
 
   return (
     <>
-      <Card className="col-span-1 md:col-span-10 p-6 md:p-8 bg-card border-border/50 relative md:h-full md:overflow-hidden">
+      <Card className="col-span-1 md:col-span-10 p-6 md:p-8 glass-card glass-highlight relative md:h-full md:overflow-hidden">
         <h2 className="text-3xl font-bold mb-6">Certifications</h2>
-        <div className="md:max-h-[calc(100%-5rem)] md:overflow-y-auto md:pr-4 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
+        <div className="md:max-h-[calc(100%-5rem)] md:overflow-y-auto md:pr-4 custom-scrollbar-hide-on-hover">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {credentials.map((cert, index) => (
               <div
                 key={index}
-                className="p-5 rounded-xl bg-secondary/30 border border-border/50 space-y-2 relative"
+                className="p-5 rounded-xl bg-secondary/30 border border-border/50 space-y-2 relative glass-highlight"
               >
                 <div className="flex items-start justify-between">
                   <div className="flex-1 pr-2">
