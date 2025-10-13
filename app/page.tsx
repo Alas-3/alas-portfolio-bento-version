@@ -46,6 +46,18 @@ export default function Portfolio() {
     };
   }, []);
 
+  const handleSectionChange = (section: Section) => {
+    setActiveSection(section);
+    
+    // Scroll to top on mobile only
+    if (window.innerWidth < 768) {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background p-4 md:p-8 flex items-center">
       <div
@@ -62,7 +74,7 @@ export default function Portfolio() {
                 ? ""
                 : "hover:bg-transparent hover:border-2 hover:border-primary/50"
             }`}
-            onClick={() => setActiveSection("home")}
+            onClick={() => handleSectionChange("home")}
           >
             <Home className="h-6 w-6" />
           </Button>
@@ -74,7 +86,7 @@ export default function Portfolio() {
                 ? ""
                 : "hover:bg-transparent hover:border-2 hover:border-primary/50"
             }`}
-            onClick={() => setActiveSection("work")}
+            onClick={() => handleSectionChange("work")}
           >
             <Briefcase className="h-6 w-6" />
           </Button>
@@ -86,7 +98,7 @@ export default function Portfolio() {
                 ? ""
                 : "hover:bg-transparent hover:border-2 hover:border-primary/50"
             }`}
-            onClick={() => setActiveSection("credentials")}
+            onClick={() => handleSectionChange("credentials")}
           >
             <Award className="h-6 w-6" />
           </Button>
@@ -98,7 +110,7 @@ export default function Portfolio() {
                 ? ""
                 : "hover:bg-transparent hover:border-2 hover:border-primary/50"
             }`}
-            onClick={() => setActiveSection("projects")}
+            onClick={() => handleSectionChange("projects")}
           >
             <FolderGit2 className="h-6 w-6" />
           </Button>
@@ -128,43 +140,45 @@ export default function Portfolio() {
           </Card>
 
           <Card className="md:col-span-2 p-4 bg-card border-border/50 flex items-center justify-center">
-  <div className="flex md:grid md:grid-cols-2 gap-3">
-    <a 
-      href="https://www.linkedin.com/in/alasdev" 
-      target="_blank" 
-      rel="noopener noreferrer"
-      className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 hover:bg-primary/20 transition-colors"
-    >
-      <Linkedin className="h-6 w-6 text-primary" />
-    </a>
-    <a 
-      href="https://github.com/Alas-3" 
-      target="_blank" 
-      rel="noopener noreferrer"
-      className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 hover:bg-primary/20 transition-colors"
-    >
-      <Github className="h-6 w-6 text-primary" />
-    </a>
-    <a 
-      href="mailto:alas.dev@outlook.com" 
-      className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 hover:bg-primary/20 transition-colors"
-    >
-      <Mail className="h-6 w-6 text-primary" />
-    </a>
-    <button 
-      onClick={() => window.open('/resume.pdf', '_blank', 'noopener,noreferrer')}
-      className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 hover:bg-primary/20 transition-colors"
-    >
-      <FileText className="h-6 w-6 text-primary" />
-    </button>
-  </div>
-</Card>
+            <div className="flex md:grid md:grid-cols-2 gap-3">
+              <a
+                href="https://www.linkedin.com/in/alasdev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 hover:bg-primary/20 transition-colors"
+              >
+                <Linkedin className="h-6 w-6 text-primary" />
+              </a>
+              <a
+                href="https://github.com/Alas-3"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 hover:bg-primary/20 transition-colors"
+              >
+                <Github className="h-6 w-6 text-primary" />
+              </a>
+              <a
+                href="mailto:alas.dev@outlook.com"
+                className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 hover:bg-primary/20 transition-colors"
+              >
+                <Mail className="h-6 w-6 text-primary" />
+              </a>
+              <button
+                onClick={() =>
+                  window.open("/resume.pdf", "_blank", "noopener,noreferrer")
+                }
+                className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 hover:bg-primary/20 transition-colors"
+              >
+                <FileText className="h-6 w-6 text-primary" />
+              </button>
+            </div>
+          </Card>
 
           <Card
             ref={mobileNavRef}
             className="md:hidden col-span-1 p-4 bg-card border-border/50"
           >
-            <div className="flex gap-2 justify-center">
+            <div className="flex gap-3 justify-center">
               <Button
                 variant={activeSection === "home" ? "default" : "ghost"}
                 size="icon"
@@ -173,7 +187,7 @@ export default function Portfolio() {
                     ? ""
                     : "hover:bg-transparent hover:border-2 hover:border-primary/50"
                 }`}
-                onClick={() => setActiveSection("home")}
+                onClick={() => handleSectionChange("home")}
               >
                 <Home className="h-6 w-6" />
               </Button>
@@ -185,7 +199,7 @@ export default function Portfolio() {
                     ? ""
                     : "hover:bg-transparent hover:border-2 hover:border-primary/50"
                 }`}
-                onClick={() => setActiveSection("work")}
+                onClick={() => handleSectionChange("work")}
               >
                 <Briefcase className="h-6 w-6" />
               </Button>
@@ -197,7 +211,7 @@ export default function Portfolio() {
                     ? ""
                     : "hover:bg-transparent hover:border-2 hover:border-primary/50"
                 }`}
-                onClick={() => setActiveSection("credentials")}
+                onClick={() => handleSectionChange("credentials")}
               >
                 <Award className="h-6 w-6" />
               </Button>
@@ -209,7 +223,7 @@ export default function Portfolio() {
                     ? ""
                     : "hover:bg-transparent hover:border-2 hover:border-primary/50"
                 }`}
-                onClick={() => setActiveSection("projects")}
+                onClick={() => handleSectionChange("projects")}
               >
                 <FolderGit2 className="h-6 w-6" />
               </Button>
@@ -494,8 +508,8 @@ function WorkContent() {
   return (
     <>
       <Card className="col-span-1 md:col-span-10 p-6 md:p-10 bg-card border-border/50 relative md:h-full md:overflow-hidden">
-        <h2 className="text-3xl font-bold mb-8">Work Experience</h2>
-        <div className="max-h-[600px] md:max-h-[calc(100%-5rem)] overflow-y-auto pr-4 custom-scrollbar-hide-on-hover">
+      <h2 className="text-3xl font-bold mb-8">Work Experience</h2>
+        <div className="md:max-h-[calc(100%-5rem)] md:overflow-y-auto md:pr-4 custom-scrollbar-hide-on-hover">
           <div className="space-y-8">
             {experiences.map((exp, index) => (
               <div
@@ -525,7 +539,7 @@ function WorkContent() {
             ))}
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-card to-transparent pointer-events-none rounded-b-xl" />
+        <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-card to-transparent pointer-events-none rounded-b-xl md:block hidden" />
       </Card>
     </>
   );
@@ -922,9 +936,9 @@ function CredentialsContent() {
   return (
     <>
       <Card className="col-span-1 md:col-span-10 p-6 md:p-8 bg-card border-border/50 relative md:h-full md:overflow-hidden">
-        <h2 className="text-3xl font-bold mb-6">Certifications</h2>
-        <div className="max-h-[600px] md:max-h-[calc(100%-5rem)] overflow-y-auto pr-4 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <h2 className="text-3xl font-bold mb-6">Certifications</h2>
+  <div className="md:max-h-[calc(100%-5rem)] md:overflow-y-auto md:pr-4 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {credentials.map((cert, index) => (
               <div
                 key={index}
@@ -961,7 +975,7 @@ function CredentialsContent() {
             ))}
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-card to-transparent pointer-events-none rounded-b-xl" />
+        <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-card to-transparent pointer-events-none rounded-b-xl md:block hidden" />
       </Card>
     </>
   );
