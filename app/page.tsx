@@ -614,7 +614,7 @@ function ProjectsContent() {
     {
       title: "acelabador.tech",
       description:
-        "A previous version of my portfolio website with an emphasis on animations, transitions, and micro-interactions.",
+        "A previous version of my personal portfolio website with an emphasis on design, animations, transitions, and micro-interactions.",
       tech: ["React", "Next.js", "SEO", "Tailwind CSS"],
       link: "https://acelabador.vercel.app/",
     },
@@ -674,7 +674,7 @@ function CredentialsContent() {
   const credentials = [
     {
       title:
-        "US-ASEAN STIC Industry Professional Credentials Track Certificate",
+        "US-ASEAN Industry Professional Credentials Track",
       issuer: "Arizona State University & U.S. Department of State",
       date: "2024",
       type: "Professional Certificate",
@@ -946,11 +946,16 @@ function CredentialsContent() {
             {credentials.map((cert, index) => (
               <div
                 key={index}
-                className="p-5 rounded-xl bg-secondary/30 border border-border/50 space-y-2 relative glass-highlight"
+                className="p-5 rounded-xl bg-secondary/30 border border-border/50 relative glass-highlight md:h-[160px] h-auto min-h-[140px] flex flex-col"
               >
-                <div className="flex items-start justify-between">
+                <div className="flex items-start justify-between mb-2">
                   <div className="flex-1 pr-2">
-                    <h4 className="font-semibold text-lg">{cert.title}</h4>
+                    <h4 
+                      className="font-semibold text-lg line-clamp-2 hover:line-clamp-none" 
+                      title={cert.title}
+                    >
+                      {cert.title}
+                    </h4>
                     <div className="text-sm text-primary mt-1">
                       {cert.issuer}
                     </div>
@@ -962,14 +967,14 @@ function CredentialsContent() {
                     {cert.date}
                   </Badge>
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="mt-auto flex items-center justify-between pt-2">
                   <div className="text-xs text-muted-foreground">
                     {cert.type}
                   </div>
                   <Button
                     variant="outline"
                     size="sm"
-                    className="text-xs h-7 px-3 hover:bg-primary hover:text-primary-foreground transition-colors"
+                    className="text-xs h-7 px-3 bg-primary text-primary-foreground"
                     onClick={() => handleVerifyClick(cert.verifyLink)}
                   >
                     Verify
